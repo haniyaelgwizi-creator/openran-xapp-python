@@ -20,8 +20,8 @@ spec:
     spec:
       containers:
         - name: xapp
-          image: openran-xapp:v8
-          imagePullPolicy: Never
+          image: ghcr.io/haniyaelgwizi-creator/openran-xapp-python:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           readinessProbe:
@@ -36,3 +36,4 @@ spec:
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
+

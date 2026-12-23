@@ -1,18 +1,18 @@
-# Open RAN xApp — V8
+# Open RAN xApp â€” V8
 
-Projet pédagogique de répartition de charge 5G : quatre cellules simulées,
-xApp Python, Prometheus, vrai dashboard Grafana intégré dans Flask,
+Projet pÃ©dagogique de rÃ©partition de charge 5G : quatre cellules simulÃ©es,
+xApp Python, Prometheus, vrai dashboard Grafana intÃ©grÃ© dans Flask,
 Docker Compose, Kubernetes et GitHub Actions.
 
-**Un seul lien à ouvrir : http://localhost:8080.** Le dashboard Grafana utilise
+**Un seul lien Ã  ouvrir : http://localhost:8080.** Le dashboard Grafana utilise
 deux panneaux natifs : Canvas pour les cellules et connexions dynamiques,
-et Time series pour le graphique. Les deux sont alimentés par Prometheus.
-Les UE sont simulés : pas de connexion à un véritable réseau radio.
+et Time series pour le graphique. Les deux sont alimentÃ©s par Prometheus.
+Les UE sont simulÃ©s : pas de connexion Ã  un vÃ©ritable rÃ©seau radio.
 
 ## 1. Installation dans VS Code (Windows / Docker Desktop)
 
-Si une ancienne version (V7, V6.1, V6 ou V5) est encore en cours d'exécution, ouvrir son ancien dossier
-`openran-xapp` dans un terminal et arrêter ses services :
+Si une ancienne version (V7, V6.1, V6 ou V5) est encore en cours d'exÃ©cution, ouvrir son ancien dossier
+`openran-xapp` dans un terminal et arrÃªter ses services :
 
 ```powershell
 docker compose down
@@ -21,10 +21,10 @@ docker compose down
 Ne pas supprimer les volumes de l'ancienne version.
 
 1. Extraire le ZIP V8 dans Downloads.
-2. Dans VS Code, **File > Open Folder**, sélectionner le sous-dossier
+2. Dans VS Code, **File > Open Folder**, sÃ©lectionner le sous-dossier
    `openran-xapp`, celui contenant `docker-compose.yml`.
-3. Démarrer Docker Desktop et ouvrir un terminal PowerShell dans VS Code.
-4. Exécuter :
+3. DÃ©marrer Docker Desktop et ouvrir un terminal PowerShell dans VS Code.
+4. ExÃ©cuter :
 
 ```powershell
 docker compose up --build -d
@@ -32,121 +32,121 @@ docker compose ps
 Start-Process "http://localhost:8080"
 ```
 
-Attendre que les quatre services soient démarrés. Flask affiche une attente
-si Grafana n'est pas encore prêt, puis le charge automatiquement. Pas de
-connexion Grafana manuelle, pas de second onglet nécessaire.
+Attendre que les quatre services soient dÃ©marrÃ©s. Flask affiche une attente
+si Grafana n'est pas encore prÃªt, puis le charge automatiquement. Pas de
+connexion Grafana manuelle, pas de second onglet nÃ©cessaire.
 
-| Service | Accès |
+| Service | AccÃ¨s |
 | --- | --- |
 | Flask : page principale | http://localhost:8080 |
 | Vrai dashboard Grafana (via Flask) | http://localhost:8080/grafana/d/openran-5g/open-ran-5g?kiosk |
-| Données courantes (JSON) | http://localhost:8080/api/state |
+| DonnÃ©es courantes (JSON) | http://localhost:8080/api/state |
 | Prometheus | http://localhost:9090 |
-| Métriques xApp | http://localhost:8000/metrics |
+| MÃ©triques xApp | http://localhost:8000/metrics |
 
 Grafana tourne dans son propre conteneur sur son port interne 3000.
-Il n'est volontairement pas publié sur le port 3000 de Windows : Flask
-relaie le dashboard et ses requêtes HTTP sur le port 8080. Prometheus et la
-xApp restent accessibles localement pour vérifier les métriques.
+Il n'est volontairement pas publiÃ© sur le port 3000 de Windows : Flask
+relaie le dashboard et ses requÃªtes HTTP sur le port 8080. Prometheus et la
+xApp restent accessibles localement pour vÃ©rifier les mÃ©triques.
 
-Pour les journaux, le test d'intégration complet et l'arrêt :
+Pour les journaux, le test d'intÃ©gration complet et l'arrÃªt :
 
 ```powershell
 docker compose logs -f xapp
-# Ctrl+C pour quitter les journaux sans arrêter les conteneurs
+# Ctrl+C pour quitter les journaux sans arrÃªter les conteneurs
 python scripts/check_stack.py
 docker compose down
 ```
 
-## 2. Simulation et règles
+## 2. Simulation et rÃ¨gles
 
-Le trafic est produit en mémoire par la fonction `generer_trafic` de
-`xapp/network_simulator.py`. Aucun fichier CSV ni répertoire data n'est
-nécessaire. Les quatre cellules ont une capacité de 50 UE et leur état de
-départ est [26, 10, 38, 48]. À chaque pas de 5 secondes, la fonction applique
-les arrivées et départs à l'occupation courante : les transferts précédents
-ne sont pas effacés, et le temps simulé continue de croître.
+Le trafic est produit en mÃ©moire par la fonction `generer_trafic` de
+`xapp/network_simulator.py`. Aucun fichier CSV ni rÃ©pertoire data n'est
+nÃ©cessaire. Les quatre cellules ont une capacitÃ© de 50 UE et leur Ã©tat de
+dÃ©part est [26, 10, 38, 48]. Ã€ chaque pas de 5 secondes, la fonction applique
+les arrivÃ©es et dÃ©parts Ã  l'occupation courante : les transferts prÃ©cÃ©dents
+ne sont pas effacÃ©s, et le temps simulÃ© continue de croÃ®tre.
 
-- Trafic normal : 3 à 8 tentatives d'arrivée par cellule ; départs variables
-  selon sa charge (2 à 5 si 30 UE ou moins ; 8 à 14 au-delà).
-- Pic de trafic synthétique : une cellule est choisie aléatoirement avec une
-  probabilité de 15 % sur les pas ordinaires ; un pic est garanti à chaque
-  troisième pas (15 s) pour pouvoir observer des handovers régulièrement.
-  Le pic augmente la demande jusqu'à une occupation de 46 à 50 UE.
-- Saturation et minimum sont respectés : les admissions sont plafonnées à
-  50 UE, et au moins 5 UE sont conservés. Si la cellule est pleine, toutes
-  les tentatives d'arrivée ne sont pas admises.
-- Congestion uniquement quand la charge dépasse strictement 90 %.
-- Vert : 0 à moins de 30 % ; bleu : 30 à moins de 60 % ; orange : 60 à 90 %
+- Trafic normal : 3 Ã  8 tentatives d'arrivÃ©e par cellule ; dÃ©parts variables
+  selon sa charge (2 Ã  5 si 30 UE ou moins ; 8 Ã  14 au-delÃ ).
+- Pic de trafic synthÃ©tique : une cellule est choisie alÃ©atoirement avec une
+  probabilitÃ© de 15 % sur les pas ordinaires ; un pic est garanti Ã  chaque
+  troisiÃ¨me pas (15 s) pour pouvoir observer des handovers rÃ©guliÃ¨rement.
+  Le pic augmente la demande jusqu'Ã  une occupation de 46 Ã  50 UE.
+- Saturation et minimum sont respectÃ©s : les admissions sont plafonnÃ©es Ã 
+  50 UE, et au moins 5 UE sont conservÃ©s. Si la cellule est pleine, toutes
+  les tentatives d'arrivÃ©e ne sont pas admises.
+- Congestion uniquement quand la charge dÃ©passe strictement 90 %.
+- Vert : 0 Ã  moins de 30 % ; bleu : 30 Ã  moins de 60 % ; orange : 60 Ã  90 %
   inclus ; rouge : plus de 90 %.
-- Une source congestionnée transfère au maximum 10 UE par handover vers la
-  cellule admissible la moins chargée. La cible ne dépasse pas 90 %.
-- Les UE sont conservés lors du transfert. En cas de capacité insuffisante,
-  la congestion résiduelle est affichée au lieu de forcer un transfert.
-- Les décisions sont espacées sur une fenêtre de 2,5 secondes maximum ;
-  le prochain pas s'exécute à 5 secondes. Grafana actualise les valeurs
-  chaque seconde pour pouvoir observer aussi la phase congestionnée.
-- Le scénario est aléatoire par défaut. Pour reproduire un test en local,
-  copier `.env.example` vers `.env`, puis décommenter `TRAFFIC_SEED=42`.
-  Le CI utilise une graine fixe. Le nombre de pas et le temps écoulé
+- Une source congestionnÃ©e transfÃ¨re au maximum 10 UE par handover vers la
+  cellule admissible la moins chargÃ©e. La cible ne dÃ©passe pas 90 %.
+- Les UE sont conservÃ©s lors du transfert. En cas de capacitÃ© insuffisante,
+  la congestion rÃ©siduelle est affichÃ©e au lieu de forcer un transfert.
+- Les dÃ©cisions sont espacÃ©es sur une fenÃªtre de 2,5 secondes maximum ;
+  le prochain pas s'exÃ©cute Ã  5 secondes. Grafana actualise les valeurs
+  chaque seconde pour pouvoir observer aussi la phase congestionnÃ©e.
+- Le scÃ©nario est alÃ©atoire par dÃ©faut. Pour reproduire un test en local,
+  copier `.env.example` vers `.env`, puis dÃ©commenter `TRAFFIC_SEED=42`.
+  Le CI utilise une graine fixe. Le nombre de pas et le temps Ã©coulÃ©
   progressent sans cycle de replay.
 
-Les données restent synthétiques et l'affichage n'a pas de bouton Next.
+Les donnÃ©es restent synthÃ©tiques et l'affichage n'a pas de bouton Next.
 
-## 3. Intégration Grafana / Flask
+## 3. IntÃ©gration Grafana / Flask
 
 ```text
 Navigateur : localhost:8080
-  └─ Flask : / (iframe Grafana en mode kiosk)
-       └─ /grafana/ (proxy HTTP, même origine)
-            ├─ Grafana Canvas : cellules et handovers
-            └─ Grafana Time series : historique
-                 └─ Prometheus :9090 → /metrics xApp :8000 (scrape 1 s)
+  â””â”€ Flask : / (iframe Grafana en mode kiosk)
+       â””â”€ /grafana/ (proxy HTTP, mÃªme origine)
+            â”œâ”€ Grafana Canvas : cellules et handovers
+            â””â”€ Grafana Time series : historique
+                 â””â”€ Prometheus :9090 â†’ /metrics xApp :8000 (scrape 1 s)
 ```
 
-Le dashboard est provisionné automatiquement depuis
+Le dashboard est provisionnÃ© automatiquement depuis
 `monitoring/grafana/dashboards/openran-5g.json`. Les quatre rectangles,
-pourcentages, nombres d'UE, couleurs et connexions sont des éléments Canvas
-natifs. Aucun HTML personnalisé, JavaScript de simulation ou plugin externe
-n'est utilisé pour construire cette topologie. Flask sert uniquement de
-point d'accès et de proxy HTTP ; son API d'état reste disponible pour les tests.
-Le graphe est un panneau Time series natif, avec un seuil à 90 %, des points,
-une interpolation linéaire et une fenêtre de 25 secondes.
+pourcentages, nombres d'UE, couleurs et connexions sont des Ã©lÃ©ments Canvas
+natifs. Aucun HTML personnalisÃ©, JavaScript de simulation ou plugin externe
+n'est utilisÃ© pour construire cette topologie. Flask sert uniquement de
+point d'accÃ¨s et de proxy HTTP ; son API d'Ã©tat reste disponible pour les tests.
+Le graphe est un panneau Time series natif, avec un seuil Ã  90 %, des points,
+une interpolation linÃ©aire et une fenÃªtre de 25 secondes.
 
 La simulation renouvelle le trafic toutes les 5 secondes, mais Prometheus
-collecte les métriques chaque seconde et Grafana rafraîchit le dashboard
-chaque seconde afin de mieux observer les transferts. Les métriques
+collecte les mÃ©triques chaque seconde et Grafana rafraÃ®chit le dashboard
+chaque seconde afin de mieux observer les transferts. Les mÃ©triques
 `handover_canvas_flow_users{cell_a,cell_b}` et
 `handover_canvas_flow_timestamp_seconds{cell_a,cell_b}` conservent le dernier
-handover réussi pour chaque liaison. Les valeurs signées indiquent le sens :
-positive de A vers B, négative de B vers A (même principe pour les six
-liaisons). La requête PromQL remet le flux visible à zéro après 5 secondes.
-Les connexions sont configurées en pointillés animés et leur couleur est
-transparente en l'absence de transfert récent. Il s'agit de l'affichage
-des derniers événements par liaison, pas d'une transmission radio réelle.
+handover rÃ©ussi pour chaque liaison. Les valeurs signÃ©es indiquent le sens :
+positive de A vers B, nÃ©gative de B vers A (mÃªme principe pour les six
+liaisons). La requÃªte PromQL remet le flux visible Ã  zÃ©ro aprÃ¨s 5 secondes.
+Les connexions sont configurÃ©es en pointillÃ©s animÃ©s et leur couleur est
+transparente en l'absence de transfert rÃ©cent. Il s'agit de l'affichage
+des derniers Ã©vÃ©nements par liaison, pas d'une transmission radio rÃ©elle.
 
-Le modèle JSON peut être régénéré (les deux configurations restent identiques) :
+Le modÃ¨le JSON peut Ãªtre rÃ©gÃ©nÃ©rÃ© (les deux configurations restent identiques) :
 ```powershell
 python scripts/generate_canvas.py
 ```
 Documentation officielle : https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/canvas/
 
 Le proxy Flask ne transmet pas les cookies ni les identifiants, n'autorise
-que GET/HEAD et les POST de requête/diagnostic Grafana. Grafana Live
-(WebSockets) est désactivé, les requêtes HTTP Prometheus suffisent.
-La configuration Grafana autorise l'intégration iframe ; ces réglages,
-l'accès anonyme Viewer, l'absence
-d'authentification et le serveur Flask de développement sont **réservés à la
-démonstration locale**. Ne pas exposer ces services sur Internet ou à des
-utilisateurs non fiables. L'édition du dashboard est désactivée.
+que GET/HEAD et les POST de requÃªte/diagnostic Grafana. Grafana Live
+(WebSockets) est dÃ©sactivÃ©, les requÃªtes HTTP Prometheus suffisent.
+La configuration Grafana autorise l'intÃ©gration iframe ; ces rÃ©glages,
+l'accÃ¨s anonyme Viewer, l'absence
+d'authentification et le serveur Flask de dÃ©veloppement sont **rÃ©servÃ©s Ã  la
+dÃ©monstration locale**. Ne pas exposer ces services sur Internet ou Ã  des
+utilisateurs non fiables. L'Ã©dition du dashboard est dÃ©sactivÃ©e.
 
-Pour un port différent dans Docker, copier `.env.example` vers `.env` et
-modifier `WEB_PORT`. Le lien devient http://localhost:PORT. Le paramètre
-`GF_SERVER_ROOT_URL` se met à jour dans Docker Compose.
+Pour un port diffÃ©rent dans Docker, copier `.env.example` vers `.env` et
+modifier `WEB_PORT`. Le lien devient http://localhost:PORT. Le paramÃ¨tre
+`GF_SERVER_ROOT_URL` se met Ã  jour dans Docker Compose.
 
 ## 4. Tests locaux et couverture
 
-Python 3.12 recommandé. Depuis le dossier du projet dans VS Code :
+Python 3.12 recommandÃ©. Depuis le dossier du projet dans VS Code :
 
 ```powershell
 python -m venv .venv
@@ -155,17 +155,17 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -v --cov=xapp --cov=web --cov-report=term-missing
 ```
 
-Les tests contrôlent la frontière stricte de 90 %, les cibles, les entrées
-et sorties, les bornes d'UE, la génération de trafic, le transfert et les API, la route
-Grafana, les configurations Docker/Kubernetes et le dashboard provisionné.
+Les tests contrÃ´lent la frontiÃ¨re stricte de 90 %, les cibles, les entrÃ©es
+et sorties, les bornes d'UE, la gÃ©nÃ©ration de trafic, le transfert et les API, la route
+Grafana, les configurations Docker/Kubernetes et le dashboard provisionnÃ©.
 
-Après démarrage Docker :
+AprÃ¨s dÃ©marrage Docker :
 
 ```powershell
 python scripts/check_stack.py
 ```
 
-Vérification facultative du véritable dashboard dans Chromium :
+VÃ©rification facultative du vÃ©ritable dashboard dans Chromium :
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install playwright
@@ -173,89 +173,67 @@ Vérification facultative du véritable dashboard dans Chromium :
 .\.venv\Scripts\python.exe scripts/check_browser.py
 ```
 
-Ces scripts sont prévus pour vérifier le service en direct et le rendu Canvas
-dans Chromium. Les tests unitaires et de configuration ont été exécutés ;
-le rendu Grafana réel et les tests d’intégration Docker doivent encore être
-vérifiés sur Docker Desktop ou dans GitHub Actions. Pour le navigateur, utiliser le port par défaut
-8080 ou définir `$env:WEB_PORT` avant la commande.
+Ces scripts sont prÃ©vus pour vÃ©rifier le service en direct et le rendu Canvas
+dans Chromium. Les tests unitaires et de configuration ont Ã©tÃ© exÃ©cutÃ©s ;
+le rendu Grafana rÃ©el et les tests dâ€™intÃ©gration Docker doivent encore Ãªtre
+vÃ©rifiÃ©s sur Docker Desktop ou dans GitHub Actions. Pour le navigateur, utiliser le port par dÃ©faut
+8080 ou dÃ©finir `$env:WEB_PORT` avant la commande.
 
 ## 5. Kubernetes (alternative à Docker Compose)
 
-Arrêter Compose pour libérer 8080. Activer Kubernetes dans Docker Desktop
-et vérifier `kubectl get nodes`. Les manifestes sont dans `k8s/`.
+Kubernetes utilise directement l'image publiée par GitHub Actions CD :
 
-```powershell
-docker build -t openran-xapp:v8 .
-kubectl apply -f k8s/namespace.yaml
-kubectl apply -f k8s/
-kubectl -n openran get pods
-kubectl -n openran get svc
-```
+ghcr.io/haniyaelgwizi-creator/openran-xapp-python:latest
 
-Le tag d'image local doit être accessible aux nœuds Kubernetes (pour un
-cluster kind distant du moteur Docker, charger l'image dans le cluster ;
-pour Minikube, construire dans son moteur ou charger l'image).
+### Déploiement
 
-Quand les pods sont prêts, un seul port-forward suffit :
+    docker compose down
+    kubectl get nodes
+    kubectl apply -f k8s/namespace.yaml
+    kubectl apply -f k8s/
+    kubectl get pods -n openran
+    kubectl get svc -n openran
 
-```powershell
-kubectl -n openran port-forward svc/web 8080:8080
-```
+Le service Flask utilise LoadBalancer pour un accès local sur le port 8080.
 
-Laisser ce terminal ouvert et ouvrir http://localhost:8080.
-La configuration Grafana Kubernetes est la même que Docker Compose et
-le proxy relaie les requêtes au service interne grafana. Diagnostiquer :
-
-```powershell
-kubectl -n openran logs -f deployment/xapp
-kubectl -n openran logs deployment/grafana
-```
-
-Les ConfigMaps contiennent le dashboard et la configuration Prometheus.
-Les données de supervision K8s sont éphémères (démonstration). Après
-modification des ConfigMaps, redémarrer les deployments concernés.
-Pour arrêter le déploiement pédagogique (les données éphémères des pods peuvent être perdues) :
-
-```powershell
-kubectl -n openran scale deployment xapp web prometheus grafana --replicas=0
-```
+Le déploiement Kubernetes reste manuel.
 
 ## 6. GitHub Actions
 
-Le workflow `.github/workflows/ci.yml` se déclenche sur push, pull request,
-ou manuellement. Il exécute Ruff, pytest, couverture et rapports XML
-(téléchargeables dans les artifacts), puis construit les conteneurs,
-vérifie les API, et réalise un test navigateur du dashboard Grafana.
+Le workflow `.github/workflows/ci.yml` se dÃ©clenche sur push, pull request,
+ou manuellement. Il exÃ©cute Ruff, pytest, couverture et rapports XML
+(tÃ©lÃ©chargeables dans les artifacts), puis construit les conteneurs,
+vÃ©rifie les API, et rÃ©alise un test navigateur du dashboard Grafana.
 
 Le nouveau workflow `.github/workflows/cd.yml` est un pipeline de
-**livraison continue**. Après le succès du CI d'un push sur `main` provenant
-du même dépôt, il extrait exactement le commit testé, construit une image
+**livraison continue**. AprÃ¨s le succÃ¨s du CI d'un push sur `main` provenant
+du mÃªme dÃ©pÃ´t, il extrait exactement le commit testÃ©, construit une image
 et la publie dans GitHub Container Registry (GHCR). Le token automatique
-`GITHUB_TOKEN` est utilisé avec `contents: read` et `packages: write` ;
-aucun token personnel n'est nécessaire pour cette publication.
+`GITHUB_TOKEN` est utilisÃ© avec `contents: read` et `packages: write` ;
+aucun token personnel n'est nÃ©cessaire pour cette publication.
 
-L'image publiée est nommée `ghcr.io/<propriétaire>/<dépôt>:sha-<commit>`
-(en minuscules pour le nom). Le tag `latest` est ajouté si ce commit est
-toujours la tête de main. Les PR et branches de développement ne publient
-pas d'image et un CI en échec empêche la publication.
+L'image publiÃ©e est nommÃ©e `ghcr.io/<propriÃ©taire>/<dÃ©pÃ´t>:sha-<commit>`
+(en minuscules pour le nom). Le tag `latest` est ajoutÃ© si ce commit est
+toujours la tÃªte de main. Les PR et branches de dÃ©veloppement ne publient
+pas d'image et un CI en Ã©chec empÃªche la publication.
 
-1. Créer un dépôt GitHub (branche par défaut `main`), puis cloner ce dépôt.
+1. CrÃ©er un dÃ©pÃ´t GitHub (branche par dÃ©faut `main`), puis cloner ce dÃ©pÃ´t.
 2. Copier le contenu du projet V8 dans la racine du clone, sans modifier
    le dossier `.git`. Utiliser une branche feature, puis une PR vers main
-   (ou un push sur main pour la première installation).
-3. Vérifier que GitHub Actions est autorisé sur le dépôt. Les deux workflows
-   doivent être présents sur la branche par défaut. L'organisation doit
-   autoriser la création et l'écriture du package GHCR.
-4. Après le push sur `main`, ouvrir l'onglet Actions : le CI doit réussir,
+   (ou un push sur main pour la premiÃ¨re installation).
+3. VÃ©rifier que GitHub Actions est autorisÃ© sur le dÃ©pÃ´t. Les deux workflows
+   doivent Ãªtre prÃ©sents sur la branche par dÃ©faut. L'organisation doit
+   autoriser la crÃ©ation et l'Ã©criture du package GHCR.
+4. AprÃ¨s le push sur `main`, ouvrir l'onglet Actions : le CI doit rÃ©ussir,
    puis le CD publie l'image. Le job CD affiche le tag de commit exact
-   dans son résumé ; vérifier également la rubrique Packages.
-5. Le déploiement local reste manuel pour l'instant. Pour un package privé,
+   dans son rÃ©sumÃ© ; vÃ©rifier Ã©galement la rubrique Packages.
+5. Le dÃ©ploiement local reste manuel pour l'instant. Pour un package privÃ©,
    une authentification locale permettant de lire le package est requise ;
-   ne pas mettre de secret dans le dépôt. Remplacer l'image ci-dessous par
-   le nom réellement affiché dans le résumé du workflow.
+   ne pas mettre de secret dans le dÃ©pÃ´t. Remplacer l'image ci-dessous par
+   le nom rÃ©ellement affichÃ© dans le rÃ©sumÃ© du workflow.
 
-Exemple de démarrage de l'image publiée avec Docker Compose, depuis le même
-dossier du projet et après une authentification GHCR si nécessaire :
+Exemple de dÃ©marrage de l'image publiÃ©e avec Docker Compose, depuis le mÃªme
+dossier du projet et aprÃ¨s une authentification GHCR si nÃ©cessaire :
 
 ```powershell
 docker pull ghcr.io/TON-COMPTE/TON-DEPOT:latest
@@ -265,27 +243,28 @@ docker compose up -d --no-build --force-recreate xapp web
 
 Pour le cluster local, les manifestes conservent le tag `openran-xapp:v8`
 et `imagePullPolicy: Never` : il faut rendre l'image locale disponible
-dans les nœuds du cluster comme indiqué à l'étape 5. Un déploiement
-automatique vers Docker Desktop nécessiterait un runner auto-hébergé
-configuré et autorisé (non inclus dans ce CD de publication).
-Protéger la branche main avant de donner à un workflow des droits de
+dans les nÅ“uds du cluster comme indiquÃ© Ã  l'Ã©tape 5. Un dÃ©ploiement
+automatique vers Docker Desktop nÃ©cessiterait un runner auto-hÃ©bergÃ©
+configurÃ© et autorisÃ© (non inclus dans ce CD de publication).
+ProtÃ©ger la branche main avant de donner Ã  un workflow des droits de
 publication, et conserver les secrets hors des fichiers du projet.
 
 ## 7. Structure
 
 ```text
 openran-xapp/
-  .github/workflows/ci.yml    Intégration continue
-  .github/workflows/cd.yml    Publication de l’image GHCR
-  xapp/                      Simulation, règles, métriques et API
-  web/                       Flask, proxy et page d’accès
+  .github/workflows/ci.yml    IntÃ©gration continue
+  .github/workflows/cd.yml    Publication de lâ€™image GHCR
+  xapp/                      Simulation, rÃ¨gles, mÃ©triques et API
+  web/                       Flask, proxy et page dâ€™accÃ¨s
   monitoring/                Prometheus et provisionnement Grafana
   k8s/                       Manifestes Kubernetes
   tests/                     Tests unitaires et de configuration
-  scripts/                   Tests d'intégration et navigateur
+  scripts/                   Tests d'intÃ©gration et navigateur
   Dockerfile
   docker-compose.yml
   requirements.txt
   requirements-dev.txt
   README.md
 ```
+
