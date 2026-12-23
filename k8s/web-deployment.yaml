@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: web
-          image: openran-xapp:v8
-          imagePullPolicy: Never
+          image: ghcr.io/haniyaelgwizi-creator/openran-xapp-python:latest
+          imagePullPolicy: Always
           command: ["python", "-u", "-m", "web.app"]
           env:
             - name: XAPP_INTERNAL_URL
@@ -44,9 +44,11 @@ metadata:
   name: web
   namespace: openran
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: web
   ports:
     - port: 8080
       targetPort: 8080
+
+
