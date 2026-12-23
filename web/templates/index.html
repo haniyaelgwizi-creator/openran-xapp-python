@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Open RAN — Supervision 5G</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Open RAN — Supervision 5G</h1>
+        <div class="connection" id="grafana-status" role="status">Connexion à Grafana…</div>
+    </header>
+    <main>
+        <div id="loading" class="loading">
+            <p>Initialisation du dashboard Grafana…</p>
+            <small>Les services démarrent automatiquement avec Docker.</small>
+        </div>
+        <iframe id="grafana-frame" title="Dashboard Grafana – Open RAN 5G" data-src="{{ dashboard_url }}" hidden></iframe>
+    </main>
+    <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</body>
+</html>

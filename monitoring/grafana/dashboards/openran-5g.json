@@ -1,0 +1,2457 @@
+{
+  "id": null,
+  "uid": "openran-5g",
+  "title": "Open RAN 5G",
+  "description": "Open RAN : Canvas et historique natifs Grafana, données Prometheus.",
+  "schemaVersion": 39,
+  "version": 8,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "1s",
+  "time": {
+    "from": "now-25s",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "5s",
+      "10s",
+      "30s",
+      "1m"
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "canvas",
+      "pluginVersion": "12.3.1",
+      "title": "Charge des cellules et handovers",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "openran-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_load_percent{cell_id=\"cell-1\"}",
+          "legendFormat": "A charge",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_users{cell_id=\"cell-1\"}",
+          "legendFormat": "A UE",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_load_percent{cell_id=\"cell-2\"}",
+          "legendFormat": "B charge",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_users{cell_id=\"cell-2\"}",
+          "legendFormat": "B UE",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_load_percent{cell_id=\"cell-3\"}",
+          "legendFormat": "C charge",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "F",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_users{cell_id=\"cell-3\"}",
+          "legendFormat": "C UE",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "G",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_load_percent{cell_id=\"cell-4\"}",
+          "legendFormat": "D charge",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "H",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_users{cell_id=\"cell-4\"}",
+          "legendFormat": "D UE",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "I",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-1\",cell_b=\"cell-2\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-1\",cell_b=\"cell-2\"}) < bool 5)",
+          "legendFormat": "Flux A-B",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "J",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-1\",cell_b=\"cell-3\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-1\",cell_b=\"cell-3\"}) < bool 5)",
+          "legendFormat": "Flux A-C",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "K",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-1\",cell_b=\"cell-4\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-1\",cell_b=\"cell-4\"}) < bool 5)",
+          "legendFormat": "Flux A-D",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "L",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-2\",cell_b=\"cell-3\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-2\",cell_b=\"cell-3\"}) < bool 5)",
+          "legendFormat": "Flux B-C",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "M",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-2\",cell_b=\"cell-4\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-2\",cell_b=\"cell-4\"}) < bool 5)",
+          "legendFormat": "Flux B-D",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        },
+        {
+          "refId": "N",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "handover_canvas_flow_users{cell_a=\"cell-3\",cell_b=\"cell-4\"} * ((time() - handover_canvas_flow_timestamp_seconds{cell_a=\"cell-3\",cell_b=\"cell-4\"}) < bool 5)",
+          "legendFormat": "Flux C-D",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#60A5FA"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "A charge"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#4ADE80"
+                    },
+                    {
+                      "value": 30,
+                      "color": "#60A5FA"
+                    },
+                    {
+                      "value": 60,
+                      "color": "#FBBF24"
+                    },
+                    {
+                      "value": 90.000001,
+                      "color": "#F2495C"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "A UE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: / 50 UE"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "B charge"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#4ADE80"
+                    },
+                    {
+                      "value": 30,
+                      "color": "#60A5FA"
+                    },
+                    {
+                      "value": 60,
+                      "color": "#FBBF24"
+                    },
+                    {
+                      "value": 90.000001,
+                      "color": "#F2495C"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "B UE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: / 50 UE"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "C charge"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#4ADE80"
+                    },
+                    {
+                      "value": 30,
+                      "color": "#60A5FA"
+                    },
+                    {
+                      "value": 60,
+                      "color": "#FBBF24"
+                    },
+                    {
+                      "value": 90.000001,
+                      "color": "#F2495C"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "C UE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: / 50 UE"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D charge"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#4ADE80"
+                    },
+                    {
+                      "value": 30,
+                      "color": "#60A5FA"
+                    },
+                    {
+                      "value": 60,
+                      "color": "#FBBF24"
+                    },
+                    {
+                      "value": 90.000001,
+                      "color": "#F2495C"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D UE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: / 50 UE"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux A-B"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "B → A · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "B → A · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "B → A · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "B → A · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "B → A · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "B → A · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "B → A · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "B → A · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "B → A · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "B → A · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "A → B · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "A → B · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "A → B · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "A → B · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "A → B · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "A → B · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "A → B · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "A → B · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "A → B · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "A → B · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux A-C"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "C → A · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "C → A · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "C → A · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "C → A · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "C → A · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "C → A · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "C → A · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "C → A · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "C → A · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "C → A · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "A → C · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "A → C · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "A → C · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "A → C · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "A → C · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "A → C · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "A → C · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "A → C · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "A → C · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "A → C · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux A-D"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "D → A · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "D → A · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "D → A · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "D → A · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "D → A · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "D → A · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "D → A · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "D → A · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "D → A · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "D → A · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "A → D · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "A → D · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "A → D · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "A → D · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "A → D · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "A → D · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "A → D · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "A → D · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "A → D · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "A → D · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux B-C"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "C → B · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "C → B · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "C → B · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "C → B · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "C → B · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "C → B · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "C → B · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "C → B · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "C → B · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "C → B · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "B → C · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "B → C · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "B → C · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "B → C · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "B → C · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "B → C · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "B → C · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "B → C · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "B → C · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "B → C · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux B-D"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "D → B · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "D → B · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "D → B · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "D → B · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "D → B · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "D → B · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "D → B · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "D → B · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "D → B · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "D → B · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "B → D · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "B → D · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "B → D · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "B → D · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "B → D · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "B → D · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "B → D · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "B → D · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "B → D · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "B → D · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Flux C-D"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "#2DD4BF"
+                    },
+                    {
+                      "value": 0,
+                      "color": "rgba(0,0,0,0)"
+                    },
+                    {
+                      "value": 0.5,
+                      "color": "#2DD4BF"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-10": {
+                        "text": "D → C · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 0
+                      },
+                      "-9": {
+                        "text": "D → C · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 1
+                      },
+                      "-8": {
+                        "text": "D → C · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 2
+                      },
+                      "-7": {
+                        "text": "D → C · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 3
+                      },
+                      "-6": {
+                        "text": "D → C · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 4
+                      },
+                      "-5": {
+                        "text": "D → C · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 5
+                      },
+                      "-4": {
+                        "text": "D → C · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 6
+                      },
+                      "-3": {
+                        "text": "D → C · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 7
+                      },
+                      "-2": {
+                        "text": "D → C · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 8
+                      },
+                      "-1": {
+                        "text": "D → C · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 9
+                      },
+                      "0": {
+                        "text": " ",
+                        "color": "rgba(0,0,0,0)",
+                        "index": 10
+                      },
+                      "1": {
+                        "text": "C → D · 1 UE",
+                        "color": "#2DD4BF",
+                        "index": 11
+                      },
+                      "2": {
+                        "text": "C → D · 2 UE",
+                        "color": "#2DD4BF",
+                        "index": 12
+                      },
+                      "3": {
+                        "text": "C → D · 3 UE",
+                        "color": "#2DD4BF",
+                        "index": 13
+                      },
+                      "4": {
+                        "text": "C → D · 4 UE",
+                        "color": "#2DD4BF",
+                        "index": 14
+                      },
+                      "5": {
+                        "text": "C → D · 5 UE",
+                        "color": "#2DD4BF",
+                        "index": 15
+                      },
+                      "6": {
+                        "text": "C → D · 6 UE",
+                        "color": "#2DD4BF",
+                        "index": 16
+                      },
+                      "7": {
+                        "text": "C → D · 7 UE",
+                        "color": "#2DD4BF",
+                        "index": 17
+                      },
+                      "8": {
+                        "text": "C → D · 8 UE",
+                        "color": "#2DD4BF",
+                        "index": 18
+                      },
+                      "9": {
+                        "text": "C → D · 9 UE",
+                        "color": "#2DD4BF",
+                        "index": 19
+                      },
+                      "10": {
+                        "text": "C → D · 10 UE",
+                        "color": "#2DD4BF",
+                        "index": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "inlineEditing": false,
+        "showAdvancedTypes": false,
+        "panZoom": false,
+        "infinitePan": false,
+        "root": {
+          "name": "Element",
+          "type": "frame",
+          "elements": [
+            {
+              "name": "Cellule A",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2.0,
+                "right": 75.0,
+                "top": 8,
+                "height": 116
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              },
+              "background": {
+                "color": {
+                  "fixed": "#20242C"
+                }
+              },
+              "border": {
+                "color": {
+                  "field": "A charge",
+                  "fixed": "#64748B"
+                },
+                "width": 2,
+                "radius": 8
+              },
+              "connections": [
+                {
+                  "targetName": "Cellule B",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 6.0
+                    },
+                    {
+                      "x": 1,
+                      "y": 6.0
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux A-B",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux A-B",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                },
+                {
+                  "targetName": "Cellule C",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 4.875
+                    },
+                    {
+                      "x": 1,
+                      "y": 4.875
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux A-C",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux A-C",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                },
+                {
+                  "targetName": "Cellule D",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 4.5
+                    },
+                    {
+                      "x": 1,
+                      "y": 4.5
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux A-D",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux A-D",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                }
+              ]
+            },
+            {
+              "name": "Titre A",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2.0,
+                "right": 75.0,
+                "top": 13,
+                "height": 29
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Cellule A"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 19,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Charge A",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2.0,
+                "right": 75.0,
+                "top": 42,
+                "height": 53
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "A charge",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 36,
+                "color": {
+                  "field": "A charge",
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Utilisateurs A",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2.0,
+                "right": 75.0,
+                "top": 96,
+                "height": 25
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "A UE",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Cellule B",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 26.2,
+                "right": 50.8,
+                "top": 12,
+                "height": 116
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              },
+              "background": {
+                "color": {
+                  "fixed": "#20242C"
+                }
+              },
+              "border": {
+                "color": {
+                  "field": "B charge",
+                  "fixed": "#64748B"
+                },
+                "width": 2,
+                "radius": 8
+              },
+              "connections": [
+                {
+                  "targetName": "Cellule C",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 16.25
+                    },
+                    {
+                      "x": 1,
+                      "y": 16.25
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux B-C",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux B-C",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                },
+                {
+                  "targetName": "Cellule D",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 1,
+                      "y": 10.0
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux B-D",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux B-D",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                }
+              ]
+            },
+            {
+              "name": "Titre B",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 26.2,
+                "right": 50.8,
+                "top": 17,
+                "height": 29
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Cellule B"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 19,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Charge B",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 26.2,
+                "right": 50.8,
+                "top": 46,
+                "height": 53
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "B charge",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 36,
+                "color": {
+                  "field": "B charge",
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Utilisateurs B",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 26.2,
+                "right": 50.8,
+                "top": 100,
+                "height": 25
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "B UE",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Cellule C",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 50.4,
+                "right": 26.6,
+                "top": 16,
+                "height": 116
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              },
+              "background": {
+                "color": {
+                  "fixed": "#20242C"
+                }
+              },
+              "border": {
+                "color": {
+                  "field": "C charge",
+                  "fixed": "#64748B"
+                },
+                "width": 2,
+                "radius": 8
+              },
+              "connections": [
+                {
+                  "targetName": "Cellule D",
+                  "path": "straight",
+                  "source": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "target": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "vertices": [
+                    {
+                      "x": 0,
+                      "y": 22.75
+                    },
+                    {
+                      "x": 1,
+                      "y": 22.75
+                    }
+                  ],
+                  "color": {
+                    "field": "Flux C-D",
+                    "fixed": "rgba(0,0,0,0)"
+                  },
+                  "size": {
+                    "fixed": 3,
+                    "min": 1,
+                    "max": 10
+                  },
+                  "radius": {
+                    "fixed": 6,
+                    "min": 0,
+                    "max": 200
+                  },
+                  "direction": {
+                    "mode": "field",
+                    "field": "Flux C-D",
+                    "fixed": "none"
+                  },
+                  "lineStyle": "dashed",
+                  "animate": true
+                }
+              ]
+            },
+            {
+              "name": "Titre C",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 50.4,
+                "right": 26.6,
+                "top": 21,
+                "height": 29
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Cellule C"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 19,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Charge C",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 50.4,
+                "right": 26.6,
+                "top": 50,
+                "height": 53
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "C charge",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 36,
+                "color": {
+                  "field": "C charge",
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Utilisateurs C",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 50.4,
+                "right": 26.6,
+                "top": 104,
+                "height": 25
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "C UE",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Cellule D",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 74.6,
+                "right": 2.4000000000000057,
+                "top": 20,
+                "height": 116
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              },
+              "background": {
+                "color": {
+                  "fixed": "#20242C"
+                }
+              },
+              "border": {
+                "color": {
+                  "field": "D charge",
+                  "fixed": "#64748B"
+                },
+                "width": 2,
+                "radius": 8
+              },
+              "connections": []
+            },
+            {
+              "name": "Titre D",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 74.6,
+                "right": 2.4000000000000057,
+                "top": 25,
+                "height": 29
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Cellule D"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 19,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Charge D",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 74.6,
+                "right": 2.4000000000000057,
+                "top": 54,
+                "height": 53
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "D charge",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 36,
+                "color": {
+                  "field": "D charge",
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Utilisateurs D",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 74.6,
+                "right": 2.4000000000000057,
+                "top": 108,
+                "height": 25
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "D UE",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "UE Flux A-B",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2,
+                "right": 66,
+                "top": 246,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux A-B",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux A-B",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "UE Flux A-C",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 34,
+                "right": 34,
+                "top": 246,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux A-C",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux A-C",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "UE Flux A-D",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 66,
+                "right": 2,
+                "top": 246,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux A-D",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux A-D",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "UE Flux B-C",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2,
+                "right": 66,
+                "top": 268,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux B-C",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux B-C",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "UE Flux B-D",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 34,
+                "right": 34,
+                "top": 268,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux B-D",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux B-D",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "UE Flux C-D",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 66,
+                "right": 2,
+                "top": 268,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "field",
+                  "field": "Flux C-D",
+                  "fixed": ""
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 15,
+                "color": {
+                  "field": "Flux C-D",
+                  "fixed": "rgba(0,0,0,0)"
+                }
+              }
+            },
+            {
+              "name": "Légende",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2,
+                "right": 2,
+                "top": 298,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Vert : faible  ·  Bleu : normale  ·  Jaune : élevée  ·  Rouge : > 90 %"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 14,
+                "color": {
+                  "fixed": "#E2E8F0"
+                }
+              }
+            },
+            {
+              "name": "Cadence",
+              "type": "text",
+              "constraint": {
+                "horizontal": "scale",
+                "vertical": "top"
+              },
+              "placement": {
+                "left": 2,
+                "right": 2,
+                "top": 320,
+                "height": 22
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Trafic : 5 s  •  Affichage : 1 s  •  Flèches : derniers handovers (5 s)"
+                },
+                "align": "center",
+                "valign": "middle",
+                "size": 13,
+                "color": {
+                  "fixed": "#94A3B8"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Historique de la charge (%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "openran-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "openran-prometheus"
+          },
+          "editorMode": "code",
+          "expr": "cell_load_percent",
+          "legendFormat": "{{cell_id}}",
+          "refId": "A",
+          "instant": false,
+          "range": true,
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "thresholdsStyle": {
+              "mode": "line"
+            },
+            "pointSize": 5
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cell-1"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cellule A"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#60A5FA"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cell-2"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cellule B"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#A78BFA"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cell-3"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cellule C"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F97316"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cell-4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cellule D"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#22C55E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "maxDataPoints": 20
+    }
+  ]
+}

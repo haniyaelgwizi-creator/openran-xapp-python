@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 1s
+  scrape_timeout: 900ms
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: xapp
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["xapp:8000"]

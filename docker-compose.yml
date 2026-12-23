@@ -1,0 +1,72 @@
+name: openran-xapp-v8
+services:
+  xapp:
+    build: .
+    image: openran-xapp:v8
+    ports:
+      - "127.0.0.1:${METRICS_PORT:-8000}:8000"
+    environment:
+      TRAFFIC_SEED: "${TRAFFIC_SEED:-}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - xapp
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.3.1
+    expose:
+      - "3000"
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:${WEB_PORT:-8080}/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+      GF_LIVE_MAX_CONNECTIONS: "0"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 1s
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/openran-5g.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  web:
+    image: openran-xapp:v8
+    build: .
+    command: ["python", "-u", "-m", "web.app"]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    environment:
+      XAPP_INTERNAL_URL: http://xapp:8000
+      GRAFANA_INTERNAL_URL: http://grafana:3000/grafana
+    depends_on:
+      - xapp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
