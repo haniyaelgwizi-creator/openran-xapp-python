@@ -1,0 +1,64 @@
+name: Open RAN xApp CD
+
+# Publish only a trusted commit on main whose full CI run succeeded.
+# Both workflow files must be present on the repository's default branch.
+on:
+  workflow_run:
+    workflows: ["Open RAN xApp CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: openran-publish-main
+  cancel-in-progress: false
+
+jobs:
+  publish-image:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+
+    steps:
+      - name: Checkout the exact commit validated by CI
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Set image name
+        shell: bash
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Authenticate to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build and publish the validated image
+        shell: bash
+        run: |
+          docker build \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${COMMIT_SHA}" \
+            -t "$IMAGE:sha-$COMMIT_SHA" .
+          docker push "$IMAGE:sha-$COMMIT_SHA"
+
+          # Never replace latest with an older, slower CI run.
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$COMMIT_SHA" ]; then
+            docker tag "$IMAGE:sha-$COMMIT_SHA" "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi
+
+      - name: Publish the image reference in the job summary
+        shell: bash
+        run: |
+          printf '### Image Docker publiée\n\n`%s:sha-%s`\n' "$IMAGE" "$COMMIT_SHA" >> "$GITHUB_STEP_SUMMARY"

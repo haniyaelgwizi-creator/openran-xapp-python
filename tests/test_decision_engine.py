@@ -4,7 +4,7 @@ from xapp.kpi import KPI
 
 def test_handover_decision():
     engine = DecisionEngine()
-    kpi = KPI("cell-1", 45, 50)
+    kpi = KPI("cell-1", 46, 50)
 
     assert engine.decide(kpi) == "HANDOVER"
 

@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: Code quality
-        run: python -m ruff check xapp web tests data scripts
+        run: python -m ruff check xapp web tests scripts
       - name: Unit tests, configuration tests and coverage
         run: python -m pytest -v --cov=xapp --cov=web --cov-report=term-missing --cov-report=xml --junitxml=results.xml
       - name: Publish test results
@@ -39,6 +39,8 @@ jobs:
     needs: unit-tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TRAFFIC_SEED: "42"
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4

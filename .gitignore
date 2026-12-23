@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environments and generated files
+.venv-local/
+.venv-*/
+*.tar
+*.zip
+results.xml
+coverage.xml
+.ruff_cache/
